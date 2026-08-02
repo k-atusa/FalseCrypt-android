@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/vbox"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingVertical="48dp"
+    android:paddingHorizontal="8dp"
+    android:background="?attr/colorSurface">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/text_viewer_title"
+        style="@style/body"
+        android:layout_width="match_parent"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp"
+        android:singleLine="true"
+        android:ellipsize="middle" />
+
+    <!-- Image Viewer -->
+    <ImageView
+        android:id="@+id/image_viewer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"
+        android:adjustViewBounds="true"
+        android:visibility="gone" />
+
+    <!-- Text Viewer -->
+    <ScrollView
+        android:id="@+id/scroll_viewer_text"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/text_viewer_content"
+            style="@style/cap"
+            android:layout_width="match_parent"
+            android:textIsSelectable="true"
+            android:fontFamily="monospace"
+            android:padding="8dp" />
+    </ScrollView>
+
+</LinearLayout>

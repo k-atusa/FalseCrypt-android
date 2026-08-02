@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/vbox"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingTop="48dp"
+    android:paddingBottom="16dp"
+    android:paddingHorizontal="8dp"
+    android:background="?attr/colorSurface">
+
+    <!-- Navigation Bar -->
+    <LinearLayout style="@style/hbox" android:layout_marginBottom="16dp">
+        <Button
+            android:id="@+id/btn_back"
+            style="@style/btnOut"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Back" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:scrollbars="none">
+
+            <TextView
+                android:id="@+id/text_current_path"
+                style="@style/body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:singleLine="true" />
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <!-- File/Folder List (dynamic) -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:id="@+id/list_container"
+            style="@style/vbox" />
+    </ScrollView>
+
+</LinearLayout>

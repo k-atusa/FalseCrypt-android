@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
+
+    <LinearLayout style="@style/vbox"
+        android:paddingVertical="64dp"
+        android:paddingHorizontal="16dp">
+
+        <TextView
+            style="@style/title"
+            android:layout_width="match_parent"
+            android:text="FC Android"
+            android:gravity="center"
+            android:layout_marginBottom="32dp"/>
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/card">
+
+            <LinearLayout style="@style/vbox" android:padding="16dp">
+
+                <!-- 1. Server Address -->
+                <EditText
+                    android:id="@+id/edit_server_address"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Server Address"
+                    android:singleLine="true"
+                    android:inputType="textUri" />
+
+                <View android:layout_width="match_parent" android:layout_height="16dp" />
+
+                <!-- 2. Message Display -->
+                <TextView
+                    android:id="@+id/text_message"
+                    style="@style/body"
+                    android:layout_width="match_parent"
+                    android:text="Status: IDLE"
+                    android:singleLine="true"
+                    android:ellipsize="end" />
+
+                <View android:layout_width="match_parent" android:layout_height="16dp" />
+
+                <!-- 3. ID + Fetch -->
+                <LinearLayout style="@style/hbox">
+                    <EditText
+                        android:id="@+id/edit_id"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="ID"
+                        android:singleLine="true"/>
+                    <Button
+                        android:id="@+id/btn_fetch"
+                        style="@style/btnSec"
+                        android:layout_marginStart="8dp"
+                        android:text="Fetch" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="12dp" />
+
+                <!-- 4. Password + Login -->
+                <LinearLayout style="@style/hbox">
+                    <EditText
+                        android:id="@+id/edit_password"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="Password"
+                        android:inputType="textPassword"
+                        android:singleLine="true"/>
+                    <Button
+                        android:id="@+id/btn_login"
+                        style="@style/btnPri"
+                        android:layout_marginStart="8dp"
+                        android:text="Login" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="12dp" />
+
+                <!-- 5. Keyfile + Select -->
+                <LinearLayout style="@style/hbox">
+                    <TextView
+                        android:id="@+id/text_keyfile"
+                        style="@style/cap"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="No keyfile selected"
+                        android:singleLine="true"
+                        android:ellipsize="middle"/>
+                    <Button
+                        android:id="@+id/btn_select"
+                        style="@style/btnOut"
+                        android:layout_marginStart="8dp"
+                        android:text="Select" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>
