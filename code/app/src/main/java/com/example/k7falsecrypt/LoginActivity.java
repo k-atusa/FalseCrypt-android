@@ -15,7 +15,6 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.util.zip.CRC32;
 
@@ -115,13 +114,14 @@ public class LoginActivity extends AppCompatActivity {
     // ===== keyfile =====
     private void onKeyfileSelected(Uri uri) {
         try (InputStream is = getContentResolver().openInputStream(uri)) {
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            byte[] buf = new byte[65536];
-            int len;
-            while ((len = is.read(buf)) != -1) {
-                baos.write(buf, 0, len);
+            byte[] buf = new byte[4096];
+            int totalRead = 0;
+            int r;
+            while (totalRead < 4096 && (r = is.read(buf, totalRead, 4096 - totalRead)) != -1) {
+                totalRead += r;
             }
-            byte[] raw = baos.toByteArray();
+            byte[] raw = new byte[totalRead];
+            System.arraycopy(buf, 0, raw, 0, totalRead);
 
             // compute CRC32
             CRC32 crc = new CRC32();
