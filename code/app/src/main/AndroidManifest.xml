@@ -45,7 +45,7 @@
 </manifest>
 
 <!--
-    test826k: USAG FC android
+    test836: USAG FC android
     resource:
         res - new - image asset - add foreground, background image
         drawable - new - vector asset - search, add
